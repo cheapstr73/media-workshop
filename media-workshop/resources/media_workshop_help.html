@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Media Workshop User Guide</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.45; max-width: 1050px; margin: 32px auto; padding: 0 24px; color: #222; }
+    h1 { border-bottom: 2px solid #ddd; padding-bottom: 8px; }
+    h2 { margin-top: 32px; border-bottom: 1px solid #e5e5e5; padding-bottom: 4px; }
+    h3 { margin-top: 22px; }
+    code { background: #f4f4f4; padding: 2px 5px; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 22px; }
+    th, td { border: 1px solid #ddd; padding: 8px 10px; vertical-align: top; }
+    th { background: #f5f5f5; text-align: left; }
+    .note { background: #f7fbff; border-left: 4px solid #6aa7d8; padding: 10px 14px; margin: 14px 0; }
+    .warn { background: #fff9ef; border-left: 4px solid #d9a441; padding: 10px 14px; margin: 14px 0; }
+  </style>
+</head>
+<body>
+  <h1>Media Workshop User Guide</h1>
+  <p><b>Media Workshop</b> is a media workshop utility for four related workflows: renaming MakeMKV episode rips, consolidating files into a season folder, generating subtitles with Stable-TS, and post-processing SRT subtitle files.</p>
+
+  <h2>Basic Workflow</h2>
+  <ol>
+    <li>Rip episodes with MakeMKV.</li>
+    <li>Use <b>Rename Episodes</b> to rename files into Plex-friendly names such as <code>Perry Mason S03E01.mkv</code>.</li>
+    <li>Optionally use <b>Consolidate Files</b> to move or copy renamed episodes into one season folder.</li>
+    <li>Switch to <b>Rip Subtitles</b>. The media queue is kept when moving between Rename, Consolidate, and Rip.</li>
+    <li>Generate subtitles with Stable-TS.</li>
+    <li>Optionally use <b>Process Subtitles</b> for existing SRT files that only need cleanup.</li>
+  </ol>
+
+  <h2>Workflow Tabs</h2>
+
+  <h3>Rename Episodes</h3>
+  <p>Use this tab for MakeMKV TV episode rips. You can drag/drop a season folder, D1/D2 disk folders, or media files into the queue table.</p>
+  <table>
+    <tr><th>Option</th><th>Meaning</th></tr>
+    <tr><td>Show Name</td><td>The show title used in the renamed filename.</td></tr>
+    <tr><td>Season</td><td>The season number. Single-digit values are formatted as two digits, for example <code>S01</code>.</td></tr>
+    <tr><td>Starting Episode</td><td>The episode number assigned to the first queued file. Subsequent queued files increment from there.</td></tr>
+    <tr><td>Rename Episodes</td><td>Renames queued files in table order while preserving each original extension.</td></tr>
+  </table>
+  <div class="note">The Rename Episodes, Consolidate Files, and Rip Subtitles tabs share the same media queue so you do not need to re-add files after renaming.</div>
+
+  <h3>Consolidate Files</h3>
+  <p>Use this tab after renaming when episodes are still spread across multiple disc folders. Select a destination folder and choose whether to move or copy the queued media files.</p>
+  <table>
+    <tr><th>Option</th><th>Meaning</th></tr>
+    <tr><td>Destination Folder</td><td>The final folder where queued files should be placed.</td></tr>
+    <tr><td>Move Files</td><td>Moves queued media files into the destination folder.</td></tr>
+    <tr><td>Copy Files</td><td>Copies queued media files into the destination folder while leaving originals in place.</td></tr>
+    <tr><td>Include Matching Subtitles</td><td>Also moves/copies matching <code>.srt</code> files with the same base filename as each media file.</td></tr>
+    <tr><td>Create Destination Folder If Missing</td><td>Creates the destination folder before consolidating.</td></tr>
+  </table>
+
+  <h3>Rip Subtitles</h3>
+  <p>Use this tab to generate subtitles from video files using Stable-TS.</p>
+  <table>
+    <tr><th>Option</th><th>Meaning</th></tr>
+    <tr><td>Model</td><td>The Stable-TS/Whisper model to use. Larger models are usually slower and may improve transcription quality, but timestamp problems are often better addressed with timing/refinement settings.</td></tr>
+    <tr><td>Input Extension</td><td>Filters which video extensions are loaded from folders. For example, if this is set to <code>mp4</code>, MKV files in a dropped folder are ignored.</td></tr>
+    <tr><td>Output Format</td><td>Subtitle output format. The intended/default workflow uses <code>srt</code>.</td></tr>
+    <tr><td>Threads</td><td>Total CPU thread budget.</td></tr>
+    <tr><td>Concurrent Rips</td><td>Number of Stable-TS jobs to run at the same time.</td></tr>
+    <tr><td>Threads per Job</td><td>CPU threads assigned to each Stable-TS job.</td></tr>
+    <tr><td>Language</td><td>Fixed to English internally.</td></tr>
+    <tr><td>Max Chars</td><td>Target maximum characters per subtitle segment.</td></tr>
+    <tr><td>Max Words</td><td>Target maximum words per subtitle segment.</td></tr>
+    <tr><td>Timing Quality</td><td><b>Fast</b> disables extra timing work. <b>Normal</b> uses silence suppression without timestamp refinement. <b>Accurate</b> enables timestamp refinement for better timing at the cost of more processing time.</td></tr>
+    <tr><td>Word Level</td><td>Enables word-level subtitle timing/output behavior when supported by Stable-TS.</td></tr>
+    <tr><td>Regroup Subtitles</td><td>Allows Stable-TS to regroup subtitle segments for cleaner subtitle output.</td></tr>
+    <tr><td>Suppress Silence</td><td>Uses silence information to improve subtitle timing and reduce subtitles appearing during silence.</td></tr>
+    <tr><td>Skip if subtitle already exists</td><td>Skips a video when the expected SRT already exists beside it.</td></tr>
+    <tr><td>Post-process generated subtitles</td><td>Runs the SRT cleanup step automatically after Stable-TS creates the subtitle.</td></tr>
+  </table>
+
+  <h3>Advanced Settings</h3>
+  <p>The Advanced Settings dialog contains Stable-TS options that usually do not need to change often.</p>
+  <table>
+    <tr><th>Option</th><th>Meaning</th></tr>
+    <tr><td>Task</td><td>Stable-TS task, usually <code>transcribe</code>.</td></tr>
+    <tr><td>Device</td><td>Processing device, usually <code>cpu</code> for the target setup.</td></tr>
+    <tr><td>Temperature</td><td>Sampling temperature. Lower values are more deterministic.</td></tr>
+    <tr><td>Use Beam Search</td><td>When disabled, Media Workshop does not add <code>--beam_size</code> or <code>--best_of</code> to the command. This is the faster default path.</td></tr>
+    <tr><td>Beam Size</td><td>Beam search size used by transcription when beam search is enabled. Values greater than 1 can significantly increase processing time.</td></tr>
+    <tr><td>Best Of</td><td>Number of candidate outputs considered by the decoder when beam search is enabled.</td></tr>
+    <tr><td>Condition Previous Text</td><td>Lets Whisper use previous text as context for later segments.</td></tr>
+    <tr><td>Verbose</td><td>Controls Stable-TS verbosity. Stable-TS expects numeric verbose values internally.</td></tr>
+    <tr><td>Refine Timestamps</td><td>Runs a refinement pass intended to improve word/segment timestamp accuracy.</td></tr>
+    <tr><td>FP16</td><td>Half-precision mode. Usually disabled for CPU processing.</td></tr>
+    <tr><td>Initial Prompt</td><td>Optional context prompt for names, terminology, or show-specific vocabulary.</td></tr>
+  </table>
+
+  <h3>Process Subtitles</h3>
+  <p>Use this tab when you already have SRT files and want to run the cleanup/post-processing step without running Stable-TS.</p>
+  <table>
+    <tr><th>Option</th><th>Meaning</th></tr>
+    <tr><td>Preset</td><td>Quickly applies a known-good set of post-processing values. Choose <b>TV Shows</b> for the normal DVD/Plex workflow, <b>Movies</b> for slower-paced movie dialog, <b>Conservative</b> when subtitles are already good, or <b>Aggressive</b> when subtitles are fragmented. If you edit a preset-controlled value, the preset switches to <b>Custom</b>.</td></tr>
+    <tr><td>Minimum Subtitle Duration</td><td>Short subtitles under this duration may be considered for merging with the next subtitle. Higher values merge more very-short subtitles; lower values leave more subtitles unchanged.</td></tr>
+    <tr><td>Maximum Merge Gap</td><td>Largest allowed time gap between two short subtitles for them to be merged. Smaller values are safer; larger values help combine choppy dialog but can over-merge if set too high.</td></tr>
+    <tr><td>Max Combined Characters</td><td>Maximum combined text length allowed when merging two subtitles. This prevents merged subtitles from becoming too long to read comfortably.</td></tr>
+    <tr><td>Short Subtitle Max Chars</td><td>Only subtitles at or below this length are considered short enough for automatic merging. This keeps normal-length subtitles from being merged unnecessarily.</td></tr>
+    <tr><td>Wrap Width</td><td>Maximum target line width used when wrapping subtitles into one or two lines. Wider values fit more text per line; narrower values are easier to read on smaller displays.</td></tr>
+    <tr><td>Backup Folder</td><td>Folder where original SRT files are moved before cleaned versions are written.</td></tr>
+    <tr><td>Detect suspicious long short subtitles</td><td>Logs warnings for short text that remains on screen unusually long. This does not change timing; it is diagnostic only.</td></tr>
+    <tr><td>Suspicious Duration</td><td>Duration threshold used by suspicious subtitle detection.</td></tr>
+    <tr><td>Suspicious Short Max Chars</td><td>Character-count threshold for suspicious subtitle detection.</td></tr>
+  </table>
+
+
+  <h3>Post-Processing Presets</h3>
+  <table>
+    <tr><th>Preset</th><th>Values</th><th>Why It Is Useful</th></tr>
+    <tr><td>TV Shows</td><td>Min Duration 1.10, Merge Gap 0.75, Max Combined 90, Short Max 25, Wrap 42</td><td>Recommended default. TV dialog often has fast exchanges and short lines, so this balances cleanup with safety.</td></tr>
+    <tr><td>Movies</td><td>Min Duration 1.25, Merge Gap 0.60, Max Combined 100, Short Max 30, Wrap 45</td><td>Movies often have slightly slower pacing and longer dialog, so this allows a bit more reading time and line width.</td></tr>
+    <tr><td>Conservative</td><td>Min Duration 0.90, Merge Gap 0.50, Max Combined 80, Short Max 20, Wrap 40</td><td>Best when subtitles are already mostly good. It makes fewer changes and reduces the chance of over-merging.</td></tr>
+    <tr><td>Aggressive</td><td>Min Duration 1.50, Merge Gap 1.00, Max Combined 110, Short Max 35, Wrap 50</td><td>Useful for fragmented subtitles with lots of tiny entries. It can improve readability, but may occasionally merge more than desired.</td></tr>
+    <tr><td>Custom</td><td>User-defined</td><td>Selected automatically when you manually tune one of the preset-controlled values.</td></tr>
+  </table>
+
+  <h2>Queue Table</h2>
+  <p>The table shows full paths, status, progress, and duration. Right-click a row for actions such as opening the subtitle, opening the containing folder, copying paths, or removing the row.</p>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td>Pending</td><td>Waiting to be processed.</td></tr>
+    <tr><td>Processing</td><td>Currently being processed.</td></tr>
+    <tr><td>Completed</td><td>Finished successfully.</td></tr>
+    <tr><td>Failed</td><td>Processing failed.</td></tr>
+    <tr><td>Skipped</td><td>Skipped, often because the expected subtitle already exists.</td></tr>
+    <tr><td>Cancelled</td><td>Processing was cancelled.</td></tr>
+  </table>
+
+  <h2>Log Panel</h2>
+  <p>The log records Stable-TS output, skipped files, post-processing steps, backups, and diagnostic warnings. Use <b>Save Log</b> to export the visible log text.</p>
+
+  <h2>Notes About Early Subtitles</h2>
+  <p>If a word appears several seconds before it is spoken, that is usually a timestamp boundary issue rather than a simple transcription-quality issue. Try the <b>Accurate</b> timing preset, which enables timestamp refinement. The suspicious subtitle detector can help identify long/short subtitle timing problems without modifying them.</p>
+  <div class="warn">A future subtitle duration clamp may be added later, but it is not currently enabled because blindly shortening long subtitles can make early-start timing problems worse.</div>
+
+  <h2>Built-in Icons</h2>
+  <p>The application uses standard Qt/KDE theme icons for tabs, buttons, menus, and right-click actions. These icons are provided by the desktop theme, so the app should blend naturally with KDE/Ubuntu without bundling separate icon files.</p>
+
+<h2>Settings and Icon Style</h2>
+<p>Media Workshop saves preferences in <code>~/.config/media-workshop/settings.json</code>. This includes the selected icon style, post-processing preset and values, timing quality, window size, and log visibility. A project reference default is included at <code>resources/default_settings.json</code>.</p>
+<p>Use <b>View &rarr; Restore Default Settings</b> to reset saved preferences.</p>
+<p>Use <b>View &rarr; Icon Style</b> to switch between bundled Color icons, bundled Outline icons, and the native System Theme icons.</p>
+<ul>
+  <li><b>Color</b>: high-contrast project icons and the default style.</li>
+  <li><b>Outline</b>: monochrome line-style icons.</li>
+  <li><b>System Theme</b>: Qt/KDE icons supplied by the desktop environment.</li>
+</ul>
+<p>The selected icon style is saved and restored the next time Media Workshop starts.</p>
+
+</body>
+</html>
